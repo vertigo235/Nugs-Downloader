@@ -1,5 +1,7 @@
 package main
 
+import "os"
+
 type Transport struct{}
 
 type WriteCounter struct {

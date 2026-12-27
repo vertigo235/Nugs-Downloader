@@ -49,6 +49,8 @@ const (
 	bitrateRegex   = `[\w]+(?:_(\d+)k_v\d+)`
 )
 
+var cfg *Config
+
 var (
 	jar, _ = cookiejar.New(nil)
 	client = &http.Client{Jar: jar}
@@ -152,7 +154,7 @@ func getScriptDir() (string, error) {
 
 func readTxtFile(path string) ([]string, error) {
 	var lines []string
-	f, err := os.OpenFile(path, os.O_RDONLY, cfg.FileMode)
+	f, err := os.OpenFile(path, os.O_RDONLY, 0)
 	if err != nil {
 		return nil, err
 	}
@@ -1633,7 +1635,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	cfg, err := parseCfg()
+	cfg, err = parseCfg()
 	if err != nil {
 		handleErr("Failed to parse config/args.", err, true)
 	}
